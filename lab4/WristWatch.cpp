@@ -40,12 +40,6 @@ void WristWatch::printHeader()
 	std::cout << std::setw(18) << "Влагозащита" << std::endl;
 }
 
-void WristWatch::inputParams()                                          // ввод специфичных параметров
-{
-	int acc, water;
-	std::cout << "Точность (сек/сут): "; std::cin >> acc; setAccuracy(acc);
-	std::cout << "Влагозащита (1-да, 0-нет): "; std::cin >> water; isWaterproof = (water == 1);
-}
 
 std::ostream& operator<<(std::ostream& os, const WristWatch& w)
 {
@@ -56,7 +50,7 @@ std::ostream& operator<<(std::ostream& os, const WristWatch& w)
 
 std::istream& operator>>(std::istream& is, WristWatch& w)
 {
-	is >> static_cast<MechanicalWatch&>(w);                             // вводим бренд, цену и точность
+	is >> static_cast<MechanicalWatch&>(w);                             // ввод бренда, цены и точности
 	int water;
 	is >> water;
 	w.isWaterproof = (water == 1);

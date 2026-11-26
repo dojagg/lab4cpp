@@ -9,12 +9,14 @@ int main()
 
 	do
 	{
-		Queue<Watch*> catalog;                                          // создание очереди
+		Queue<WristWatch*> wq;                                          // создание очередей
+		Queue<DeskWatch*> dq;
+		Queue<SmartWatch*> sq;
 
 		int fillMode;                                                   // выбор режима заполнения
 		std::cout << "\nРЕЖИМ ЗАПОЛНЕНИЯ (1 - Вручную, 2 - Подготовленный вариант): ";
 		std::cin >> fillMode;
-		fillCatalog(catalog, fillMode);                              // заполнение каталога
+		fillCatalog(dq,wq,sq, fillMode);                              // заполнение каталога
 
 		int menuChoice;                                                 
 		do
@@ -24,51 +26,29 @@ int main()
 			std::cout << "2. Настольные часы" << std::endl;
 			std::cout << "3. Умные часы" << std::endl;
 			std::cout << "4. Выход" << std::endl;
-			std::cout << "Действие: ";
+			std::cout << "Выбор: ";
 			std::cin >> menuChoice;
 			std::cin.ignore();
+			std:: cout << std::endl; 
 
 			if (menuChoice >= 1 && menuChoice <= 3)
 			{
-				showCatalog(catalog, menuChoice);                       // вывод выбранной категории
-				int choice;                                             // выбор операции подменю
-				std::cout << "1. Изменить цену" << std::endl;
-				std::cout << "2. Добавить новые часы" << std::endl;
-				std::cout << "3. Удалить часы" << std::endl;
-				std::cout << "4. Найти часы по бренду" << std::endl;
-				std::cout << "5. Продолжить без изменений" << std::endl;
-				std::cout << "Выбор: ";
-				std::cin >> choice;
-				if (choice == 1)
-				{
-					editWatchPrice(catalog);                             // изменение цены
-					showCatalog(catalog, menuChoice);
-				}
-				else if (choice == 2)
-				{
-					addWatch(catalog, menuChoice);                       // добавление новых часов
-					showCatalog(catalog, menuChoice);
-				}
-				else if (choice == 3)
-				{
-					deleteWatch(catalog);                               // удаление выбранных часов
-					showCatalog(catalog, menuChoice);
-				}
-				else if (choice == 4)
-					findWatch(catalog);                                 // поиск часов по названию бренда
+				if (menuChoice == 1)
+					workWithQueue(wq, "Точность(сек/д) Водонепроницаемость(1/0): ");
 
-				else if (choice == 5)
-					continue;
+				else if (menuChoice == 2)
+					workWithQueue(dq, "Точность(сек/д) Будильник(1/0): ");
+
+				else if (menuChoice == 3)
+					workWithQueue(sq, "Заряд(мес) Пульсометр(1/0): ");
 
 			}
 		} while (menuChoice != 4);
 
-		item<Watch*>* cur = catalog.getBegin();                         
-		while (cur != nullptr)
-		{
-			delete cur->data;                                           // удаление самих часов из памяти
-			cur = cur->next;
-		}
+		clearCatalog(sq);
+		clearCatalog(dq);
+		clearCatalog(wq);
+
 
 		std::cout << "\nПовторить запуск программы? (y/n): ";
 		std::cin >> restartChoice;

@@ -39,13 +39,6 @@ void SmartWatch::printHeader()
 	std::cout << std::setw(18) << "Наличие пульсометра" << std::endl;
 }
 
-void SmartWatch::inputParams()
-{
-	int batt, heart;
-	std::cout << "Заряд батареи (мес): "; std::cin >> batt; setBatteryLife(batt);
-	std::cout << "Пульсометр (1-да, 0-нет): "; std::cin >> heart; hasHeartRate = (heart == 1);
-}
-
 std::ostream& operator<<(std::ostream& os, const SmartWatch& w)
 {	
 	os << static_cast<const ElectronicWatch&>(w)
@@ -55,7 +48,7 @@ std::ostream& operator<<(std::ostream& os, const SmartWatch& w)
 
 std::istream& operator>>(std::istream& is, SmartWatch& w)
 {
-	is >> static_cast<ElectronicWatch&>(w);                             // вводим бренд, цену и батарею
+	is >> static_cast<ElectronicWatch&>(w);                             // ввод бренда, цены и батареи
 	int heart;
 	is >> heart;
 	w.hasHeartRate = (heart == 1);

@@ -17,5 +17,4 @@ public:
 	friend std::istream& operator>>(std::istream& is, WristWatch& w);
 
 	virtual void printHeader();
-	void inputParams() override;
 };

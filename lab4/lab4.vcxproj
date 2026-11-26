@@ -128,7 +128,6 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MechanicalWatch.cpp" />
     <ClCompile Include="Menu.cpp" />
-    <ClCompile Include="Queue.cpp" />
     <ClCompile Include="SmartWatch .cpp" />
     <ClCompile Include="Watch.cpp" />
     <ClCompile Include="WristWatch.cpp" />

@@ -60,9 +60,7 @@ void Watch::printHeader()                                               // метод
 		<< std::setw(15) << "Бренд"
 		<< std::setw(16) << "Цена (руб.)";
 }
-
-
-void Watch::inputParams() {}                                           
+                                      
 
 std::ostream& operator<<(std::ostream& os, const Watch& w)
 {

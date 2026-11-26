@@ -38,15 +38,6 @@ void DeskWatch::printHeader()
 	std::cout << std::setw(18) << "Будильник" << std::endl;
 }
 
-void DeskWatch::inputParams()
-{
-	int acc, alarm;
-	std::cout << "Точность (сек/сут): "; std::cin >> acc; 
-	setAccuracy(acc);
-	std::cout << "Будильник (1-да, 0-нет): "; std::cin >> alarm; 
-	hasAlarm = (alarm == 1);
-}
-
 std::ostream& operator<<(std::ostream& os, const DeskWatch& w)
 {
 	os << static_cast<const MechanicalWatch&>(w)
