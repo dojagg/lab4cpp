@@ -1,6 +1,6 @@
 #include <iostream>
 #include <locale.h>
-#include "Menu.h"
+#include "Menu.cpp"
 
 int main()
 {
@@ -48,7 +48,6 @@ int main()
 		clearCatalog(sq);
 		clearCatalog(dq);
 		clearCatalog(wq);
-
 
 		std::cout << "\nПовторить запуск программы? (y/n): ";
 		std::cin >> restartChoice;
